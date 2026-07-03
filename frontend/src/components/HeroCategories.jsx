@@ -4,53 +4,55 @@ const { hero } = homeMock;
 
 export default function HeroCategories() {
   return (
-    <section id="hero" className="relative pt-20 bg-gradient-to-b from-[#0D1F3C] to-[#1B3A6B] min-h-screen flex items-center">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
-        <div className="text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase text-white leading-tight">
-            LA MEJOR{' '}
-            <span className="text-yellow-400">PROTEÍNA ANIMAL</span>
-            <br />
-            PARA TU NEGOCIO
-          </h1>
-          <p className="text-white/80 text-lg mt-4 max-w-2xl mx-auto">
-            Importación directa de cortes premium de res, cerdo, aves y menudencias
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {hero.map((item) => (
-            <div
-              key={item.id}
-              className="group relative overflow-hidden rounded-2xl shadow-2xl cursor-pointer transition-transform duration-300 hover:scale-105"
-            >
-              <div className="aspect-[3/5]">
-                <img
-                  src={item.imagenUrl}
-                  alt={item.titulo}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 pb-6">
-                <h3 className="text-white font-bold text-sm sm:text-base md:text-lg uppercase tracking-wider">
-                  {item.titulo}
-                </h3>
-              </div>
+    <section id="hero" className="relative bg-white">
+      <div className="grid grid-cols-2 lg:grid-cols-4 min-h-[430px] sm:min-h-[520px] lg:min-h-[620px]">
+        {hero.map((item) => (
+          <div key={item.id} className="relative overflow-hidden">
+            <img src={item.imagenUrl} alt={item.highlight} className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-black/10" />
+            <div className="absolute inset-x-0 top-0 bg-black/55 px-4 py-3 sm:px-5 sm:py-4">
+              <span className="block text-white font-black text-xl sm:text-2xl lg:text-[26px] uppercase leading-[0.95]">
+                {item.prefix && (
+                  <>
+                    {item.prefix}
+                    <br />
+                  </>
+                )}
+                {item.highlight}
+              </span>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
+      </div>
 
-        <div className="flex justify-center mt-10">
-          <a
-            href="https://wa.me/51970630528"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-yellow-400 hover:bg-yellow-500 text-[#1B3A6B] font-black text-lg px-10 py-4 rounded-full transition-all transform hover:scale-105 shadow-2xl uppercase tracking-wider"
-          >
-            REALIZA TU PEDIDO
-          </a>
-        </div>
+      <button
+        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white shadow-md flex items-center justify-center"
+        aria-label="Anterior"
+        type="button"
+      >
+        <svg className="w-5 h-5 text-[#2c59b1]" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M12.7 15.7a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 1 1 1.4 1.4L8.41 10l4.3 4.3a1 1 0 0 1 0 1.4Z" />
+        </svg>
+      </button>
+      <button
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white shadow-md flex items-center justify-center"
+        aria-label="Siguiente"
+        type="button"
+      >
+        <svg className="w-5 h-5 text-[#2c59b1]" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M7.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4l4.29-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" />
+        </svg>
+      </button>
+
+      <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-10">
+        <a
+          href="https://wa.me/51970630528"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block bg-[#1d5ac8] hover:bg-[#194ba8] text-white font-black text-base sm:text-2xl px-6 sm:px-10 py-3 sm:py-4 rounded-full border-[3px] border-white transition-colors uppercase shadow-xl whitespace-nowrap"
+        >
+          REALIZA TU PEDIDO
+        </a>
       </div>
     </section>
   );

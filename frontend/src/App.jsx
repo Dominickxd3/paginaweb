@@ -1,6 +1,5 @@
 import Header from './components/Header';
 import HeroCategories from './components/HeroCategories';
-import HeroSlide from './components/HeroSlide';
 import ImportBanner from './components/ImportBanner';
 import AboutSection from './components/AboutSection';
 import ProductsSection from './components/ProductsSection';
@@ -15,7 +14,6 @@ function App() {
     <div className="min-h-screen bg-white">
       <Header />
       <HeroCategories />
-      <HeroSlide />
       <ImportBanner />
       <AboutSection />
       <ProductsSection />
