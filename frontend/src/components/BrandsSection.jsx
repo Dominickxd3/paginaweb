@@ -1,79 +1,70 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import homeMock from '../data/homeMock';
 
-const { marcas } = homeMock;
+const logos = homeMock.marcas.map((m) => ({
+  nombre: m.nombre,
+  logo: m.logoUrl,
+}));
 
 export default function BrandsSection() {
-  const scrollRef = useRef(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [index, setIndex] = useState(0);
 
-  function updateScrollState() {
-    const element = scrollRef.current;
-    if (!element) return;
-    setCanScrollLeft(element.scrollLeft > 0);
-    setCanScrollRight(element.scrollLeft < element.scrollWidth - element.clientWidth - 10);
-  }
+  const next = () => {
+    setIndex((prev) => (prev + 1) % logos.length);
+  };
 
-  function scroll(direction) {
-    const element = scrollRef.current;
-    if (!element) return;
-    const amount = 220;
-    element.scrollBy({ left: direction === 'left' ? -amount : amount, behavior: 'smooth' });
-    setTimeout(updateScrollState, 350);
-  }
+  const prev = () => {
+    setIndex((prev) => (prev - 1 + logos.length) % logos.length);
+  };
 
   useEffect(() => {
-    const element = scrollRef.current;
-    if (!element) return undefined;
-    element.addEventListener('scroll', updateScrollState, { passive: true });
-    updateScrollState();
-    return () => element.removeEventListener('scroll', updateScrollState);
+    const interval = setInterval(next, 3000);
+    return () => clearInterval(interval);
   }, []);
 
+  const visible = [...logos.slice(index), ...logos.slice(0, index)];
+
   return (
-    <section className="bg-white py-8 sm:py-12">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-[#114da4] font-black text-[34px] sm:text-[42px] uppercase mb-8 sm:mb-10">
-          Marcas Aliadas
+    <section className="w-full bg-white py-16">
+      <div className="max-w-7xl mx-auto px-8">
+        <h2 className="text-blue-800 text-[clamp(36px,4vw,60px)] font-black uppercase tracking-wide mb-12">
+          MARCAS ALIADAS
         </h2>
 
-        <div className="relative flex items-center gap-2 sm:gap-4">
+        <div className="relative">
           <button
-            onClick={() => scroll('left')}
-            className={`shrink-0 text-[#2b58af] transition-opacity ${canScrollLeft ? 'opacity-100' : 'opacity-40'}`}
-            aria-label="Anterior"
             type="button"
+            onClick={prev}
+            aria-label="Marca anterior"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 text-blue-800 text-5xl font-bold hover:scale-110 transition leading-none"
           >
-            <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M12.7 15.7a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 1 1 1.4 1.4L8.41 10l4.3 4.3a1 1 0 0 1 0 1.4Z" />
-            </svg>
+            ‹
           </button>
 
-          <div
-            ref={scrollRef}
-            className="flex-1 flex gap-6 sm:gap-10 overflow-x-auto py-2 px-1 snap-x snap-mandatory"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {marcas.map((marca) => (
-              <div
-                key={marca.id}
-                className="flex-shrink-0 w-[128px] sm:w-[170px] h-[62px] sm:h-[76px] flex items-center justify-center snap-start"
-              >
-                <img src={marca.logoUrl} alt={marca.nombre} className="w-full h-full object-contain" loading="lazy" />
-              </div>
-            ))}
+          <div className="overflow-hidden px-14">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center">
+              {visible.slice(0, 5).map((m, i) => (
+                <div
+                  key={`${m.nombre}-${i}`}
+                  className="h-28 flex items-center justify-center bg-white rounded-xl hover:shadow-md transition px-6"
+                >
+                  <img
+                    src={m.logo}
+                    alt={m.nombre}
+                    className="max-h-16 max-w-full object-contain"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
           <button
-            onClick={() => scroll('right')}
-            className={`shrink-0 text-[#2b58af] transition-opacity ${canScrollRight ? 'opacity-100' : 'opacity-40'}`}
-            aria-label="Siguiente"
             type="button"
+            onClick={next}
+            aria-label="Marca siguiente"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 text-blue-800 text-5xl font-bold hover:scale-110 transition leading-none"
           >
-            <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M7.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4l4.29-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" />
-            </svg>
+            ›
           </button>
         </div>
       </div>

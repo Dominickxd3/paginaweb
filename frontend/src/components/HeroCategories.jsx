@@ -1,59 +1,48 @@
-import homeMock from '../data/homeMock';
-
-const { hero } = homeMock;
-
 export default function HeroCategories() {
+  const categorias = [
+    { texto1: "CORTES", texto2: "DE", destacado: "AVES" },
+    { texto1: "CORTES", texto2: "DE", destacado: "CERDO" },
+    { texto1: "CORTES", texto2: "DE", destacado: "RES" },
+    { texto1: "MENUDENCIAS", texto2: "", destacado: "" },
+  ];
+
   return (
-    <section id="hero" className="relative bg-white">
-      <div className="grid grid-cols-2 lg:grid-cols-4 min-h-[430px] sm:min-h-[520px] lg:min-h-[620px]">
-        {hero.map((item) => (
-          <div key={item.id} className="relative overflow-hidden">
-            <img src={item.imagenUrl} alt={item.highlight} className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-black/10" />
-            <div className="absolute inset-x-0 top-0 bg-black/55 px-4 py-3 sm:px-5 sm:py-4">
-              <span className="block text-white font-black text-xl sm:text-2xl lg:text-[26px] uppercase leading-[0.95]">
-                {item.prefix && (
-                  <>
-                    {item.prefix}
-                    <br />
-                  </>
-                )}
-                {item.highlight}
-              </span>
+    <section className="relative w-full overflow-hidden bg-white">
+      <img
+        src="/pdf-assets/A1.png"
+        alt="Productos Grupo Pecuario"
+        className="w-full h-auto block"
+      />
+
+      <div className="absolute inset-0 grid grid-cols-4 z-10">
+        {categorias.map((item, index) => (
+          <div key={index} className="relative flex justify-center">
+            <div className="absolute top-[7%] w-[72%] bg-black/65 px-5 py-4">
+              {index < 3 ? (
+                <h2 className="text-white text-[clamp(18px,2.2vw,38px)] font-black leading-[0.95] tracking-wide drop-shadow-md">
+                  {item.texto1}
+                  <br />
+                  {item.texto2}{" "}
+                  <span className="text-yellow-300">{item.destacado}</span>
+                </h2>
+              ) : (
+                <h2 className="text-white text-[clamp(18px,2vw,34px)] font-black leading-none tracking-wide drop-shadow-md">
+                  {item.texto1}
+                </h2>
+              )}
             </div>
           </div>
         ))}
       </div>
 
-      <button
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white shadow-md flex items-center justify-center"
-        aria-label="Anterior"
-        type="button"
+      <a
+        href="https://wa.me/51970630528"
+        target="_blank"
+        rel="noreferrer"
+        className="absolute left-1/2 bottom-[6%] -translate-x-1/2 z-30 bg-blue-700 text-white font-black text-[clamp(16px,1.8vw,30px)] px-[clamp(24px,4vw,58px)] py-[clamp(9px,1.3vw,18px)] rounded-full border-[4px] border-white shadow-2xl hover:bg-blue-800 transition"
       >
-        <svg className="w-5 h-5 text-[#2c59b1]" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M12.7 15.7a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 1 1 1.4 1.4L8.41 10l4.3 4.3a1 1 0 0 1 0 1.4Z" />
-        </svg>
-      </button>
-      <button
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white shadow-md flex items-center justify-center"
-        aria-label="Siguiente"
-        type="button"
-      >
-        <svg className="w-5 h-5 text-[#2c59b1]" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M7.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4l4.29-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" />
-        </svg>
-      </button>
-
-      <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-10">
-        <a
-          href="https://wa.me/51970630528"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block bg-[#1d5ac8] hover:bg-[#194ba8] text-white font-black text-base sm:text-2xl px-6 sm:px-10 py-3 sm:py-4 rounded-full border-[3px] border-white transition-colors uppercase shadow-xl whitespace-nowrap"
-        >
-          REALIZA TU PEDIDO
-        </a>
-      </div>
+        REALIZA TU PEDIDO
+      </a>
     </section>
   );
 }

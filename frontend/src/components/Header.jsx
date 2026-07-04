@@ -6,7 +6,6 @@ const navLinks = [
   { label: 'INICIO', href: '#hero' },
   { label: 'NOSOTROS', href: '#nosotros' },
   { label: 'PRODUCTOS', href: '#productos' },
-  { label: 'CONTACTANOS', href: '#contactos' },
 ];
 
 export default function Header() {
