@@ -1,0 +1,15 @@
+{
+  "name": "grupo-pecuario",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Web pública, API y panel administrable de Grupo Pecuario",
+  "engines": { "node": ">=24.11" },
+  "workspaces": ["contratos", "web", "panel", "api"],
+  "scripts": {
+    "preparar": "npm run preparar -w api",
+    "compilar": "npm run build -w web && npm run build -w panel && npm run build -w api",
+    "iniciar": "node iniciar.mjs",
+    "crear-administrador": "npm run crear-administrador -w api --",
+    "probar": "npm test -w contratos && npm test -w web && npm test -w panel && npm test -w api"
+  }
+}

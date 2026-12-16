@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "sistema",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "iniciar"
+      ],
+      "port": 4000
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+@use 'tokens' as *;
+
+$celular-portada: $tablet;
+
+// El bloque es más alto que la pantalla: ese recorrido extra mueve la escena
+.portada {
+  --avance: 0;
+  --alto: calc(100svh - var(--barra));
+  height: calc(var(--alto) + 85vh);
+
+  &__fijo { position: sticky; top: var(--barra); height: var(--alto); min-height: 30rem; overflow: clip; display: grid; align-items: center; }
+  &__texto {
+    position: relative; z-index: 1; width: calc(50% - 1rem);
+    h1 { font-size: clamp(2.1rem, 4vw, 4.1rem); }
+    p { max-width: 34ch; margin-block: 1.5rem 2rem; font-size: 1.25rem; }
+  }
+
+  &__foto { position: absolute; inset: 0 0 0 auto; width: 50vw; overflow: hidden; background: #8d9cb3; }
+  &__escena {
+    position: absolute; inset: 0; transform-origin: 55% 75%; scale: calc(1 + var(--avance) * .14);
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  }
+  // Empiezan arriba y terminan con la carne dentro de la caja
+  .portada__manos { translate: 0 calc((1 - var(--avance)) * -11.5%); }
+
+  &__curva { position: absolute; inset: 0 auto 0 -1px; width: 24%; height: 100%; }
+  &__curva--celular { display: none; }
+  &__cielo { fill: var(--blanco); }
+  &__orbita { fill: var(--rojo); }
+
+  @include hasta($celular-portada) {
+    height: calc(var(--alto) + 60vh);
+
+    &__fijo { display: flex; flex-direction: column; align-items: stretch; min-height: 34rem; }
+    .ancho { flex: none; }
+    &__texto { width: auto; padding-top: 1.5rem; p { margin-block: 1rem 1.25rem; font-size: 1.1rem; } }
+    &__foto { position: relative; flex: 1; width: 100%; min-height: 0; margin-top: .5rem; }
+    &__curva { display: none; }
+    &__curva--celular { display: block; inset: -1px 0 auto; width: 100%; height: 13vw; }
+  }
+
+  // Pantallas muy bajas, como un celular en horizontal: sin parte fija
+  @media (max-height: 560px) {
+    height: auto;
+    &__fijo { position: relative; top: 0; height: auto; min-height: 30rem; }
+    &__foto { min-height: 18rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada { --avance: 1 !important; height: auto; }
+}

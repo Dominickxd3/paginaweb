@@ -1,0 +1,95 @@
+@use 'tokens' as *;
+
+// Cada foto se mueve según lo que muestra. App añade .anima al <html> y Revelar añade .visto.
+// Donde el navegador lo permite, el movimiento sigue al scroll (final del archivo).
+@keyframes subir { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes entrar { from { opacity: 0; transform: translate(-6%, -5%); } }
+@keyframes cambiar { from { opacity: 0; transform: translateX(.75rem); } }
+@keyframes dibujar { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes pintar { from { opacity: 0; } }
+@keyframes servir { from { transform: scale(1.18) rotate(-2deg); opacity: .3; } }
+
+@keyframes trazar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes descubrir { from { clip-path: inset(0 100% 0 0); transform: translateX(-2.5rem); } to { clip-path: inset(0 -5% -20% 0); transform: none; } }
+@keyframes asomar { from { transform: translateY(101%); } to { transform: none; } }
+@keyframes levantar { from { clip-path: inset(70% 0 0); } to { clip-path: inset(0); } }
+@keyframes recorrer { from { transform: scale(1.22) translateY(-8%); } to { transform: scale(1.22) translateY(8%); } }
+@keyframes navegar { from { transform: scale(1.25) translateX(-9%); } to { transform: scale(1.25) translateX(9%); } }
+@keyframes llegar { from { transform: scale(1.25) translateX(9%); } to { transform: scale(1.25) translateX(-4%); } }
+@keyframes desfilar { to { transform: translateX(-50%); } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  // Portada: al cargar entran las manos. Después todo sigue al scroll, mediante --avance.
+  .portada__texto { animation: subir .7s var(--suave) backwards; }
+  .portada__manos { animation: entrar 1.1s .15s var(--suave) backwards; }
+  .pedido__asesor { animation: cambiar .35s ease-out; }
+
+  // Se detiene al pasar el cursor
+  .marcas__cinta { animation: desfilar 45s linear infinite; }
+  .marcas__cinta:hover { animation-play-state: paused; }
+
+  .vitrina button:hover img { transform: scale(1.06); }
+  .mapa__foto img { animation: servir .55s var(--suave); }
+
+  .anima {
+    .vitrina button { clip-path: inset(0 0 100%); transition: clip-path .8s var(--suave); @for $i from 2 through 4 { &:nth-child(#{$i}) { transition-delay: .12s * ($i - 1); } } }
+    .vitrina.visto button { clip-path: inset(0); }
+
+    // El animal se dibuja y luego se pintan sus partes. Se repite al cambiar de animal.
+    .mapa__fila:not(.visto) .mapa__dibujo { opacity: 0; }
+    .mapa__fila.visto {
+      .mapa__contorno { animation: dibujar 1.3s cubic-bezier(.5, 0, .3, 1); }
+      .mapa__fondo, .mapa__cuerpo, .mapa__detalle { animation: pintar .6s .5s backwards; }
+      .mapa__zona { animation: pintar .4s backwards; @for $i from 1 through 8 { &:nth-child(#{$i}) { animation-delay: .6s + .08s * $i; } } }
+    }
+
+    .especial__foto { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--suave); }
+    .especial.visto .especial__foto { clip-path: inset(0); }
+
+    .cadena__ruta svg { clip-path: inset(0 100% 0 0); transition: clip-path 2.4s cubic-bezier(.4, 0, .3, 1); }
+    .cadena__ruta.visto svg { clip-path: inset(0); }
+
+    .provincia__foto img, .asesores__retrato img { transform: translateY(101%); transition: transform .9s var(--suave); }
+    .visto .provincia__foto img, .visto .asesores__retrato img { transform: none; }
+
+    .nosotros__texto { opacity: 0; transform: translateY(1.5rem); transition: opacity .6s .15s, transform .8s .15s var(--suave); }
+    .nosotros__fila.visto .nosotros__texto { opacity: 1; transform: none; }
+
+  }
+
+  // Movimiento ligado al scroll: avanza al bajar y retrocede al subir.
+  // Los contenedores usan overflow: clip, porque con hidden el navegador los toma como zona de scroll.
+  @supports (animation-timeline: view()) {
+    .productos h2, .cadena h2, .contacto h2 { animation: descubrir linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
+
+    .especial__foto img { animation: recorrer linear both; animation-timeline: view(); }
+
+    // La ruta avanza mientras se baja; el buque navega, la vista recorre el almacén y los camiones llegan
+    .cadena__ruta svg { transition: none; animation: trazar linear both; animation-timeline: view(); animation-range: entry 35% contain 85%; }
+    .cadena li img { animation: navegar linear both; animation-timeline: view(); }
+    .cadena li:nth-child(2) img { animation-name: recorrer; }
+    .cadena li:nth-child(3) img { animation-name: llegar; }
+
+    .provincia__foto img, .asesores__retrato img { transition: none; animation: asomar linear both; animation-timeline: view(); animation-range: entry 20% cover 38%; }
+    .asesores li { view-timeline: --asesor; }
+    .asesores__retrato img { animation-timeline: --asesor; animation-range: entry 15% entry 95%; }
+    .provincia { view-timeline: --provincia; }
+    .provincia__foto img { animation-timeline: --provincia; animation-range: entry 40% cover 45%; }
+
+    .nosotros__foto { animation: levantar linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .nosotros__foto img { animation: recorrer linear both; animation-timeline: view(); }
+  }
+}
+
+// En una sola fila, los asesores aparecen en orden
+@media screen and (min-width: #{$laptop + 1px}) and (prefers-reduced-motion: no-preference) {
+  @for $i from 2 through 4 {
+    .anima .asesores li:nth-child(#{$i}) img { transition-delay: .12s * ($i - 1); }
+    .asesores li:nth-child(#{$i}) img { animation-range: entry (15% + 14% * ($i - 1)) cover (30% + 4% * ($i - 1)); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
