@@ -1,0 +1,37 @@
+{
+  "name": "@pecuario/api",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/api/src/principal.js",
+    "preparar": "npm run build && node dist/api/src/comandos/preparar.js",
+    "crear-administrador": "node dist/api/src/comandos/crear-administrador.js",
+    "test": "npm run build && node --experimental-vm-modules --disable-warning=ExperimentalWarning ../node_modules/jest/bin/jest.js --runInBand"
+  },
+  "jest": { "testEnvironment": "node", "roots": ["<rootDir>/dist"], "testMatch": ["**/*.prueba.js"], "testTimeout": 60000 },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/static": "^11.0.0",
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/platform-fastify": "^12.7.2",
+    "@node-rs/argon2": "^2.0.2",
+    "mssql": "^12.8.5",
+    "qrcode": "^1.5.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sharp": "^0.35.6",
+    "typeorm": "^1.1.4",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": { "msnodesqlv8": "^6.3.1" },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "jest": "^30.0.0",
+    "typescript": "~6.0.0"
+  }
+}

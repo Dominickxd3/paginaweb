@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023"], "module": "node20", "moduleResolution": "node16",
+    "rootDir": "..", "outDir": "dist", "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true,
+    "experimentalDecorators": true, "emitDecoratorMetadata": true, "useDefineForClassFields": false,
+    "esModuleInterop": true, "skipLibCheck": true, "types": ["node", "jest"]
+  },
+  "include": ["src"]
+}

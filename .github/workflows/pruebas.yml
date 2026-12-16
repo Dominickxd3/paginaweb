@@ -1,0 +1,37 @@
+name: Pruebas
+on:
+  push:
+    branches: [main, sistema-administrable]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          # Existe solo mientras dura esta ejecución
+          MSSQL_SA_PASSWORD: Prueba-${{ github.run_id }}
+        ports: ['1433:1433']
+    env:
+      BD_SERVIDOR: localhost
+      BD_USUARIO: sa
+      BD_CLAVE: Prueba-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run compilar
+      - name: Esperar a SQL Server
+        run: for i in {1..60}; do (echo > /dev/tcp/localhost/1433) 2>/dev/null && sleep 15 && exit 0; sleep 2; done; exit 1
+      - run: npm run probar

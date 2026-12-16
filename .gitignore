@@ -1,7 +1,12 @@
 node_modules/
 dist/
+dist-ssr/
 .env
+.cache/
+almacen/
+coverage/
 *.log
 logs/
+.napi-*
 .DS_Store
 Thumbs.db

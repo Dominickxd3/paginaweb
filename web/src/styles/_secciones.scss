@@ -1,0 +1,143 @@
+@use 'tokens' as *;
+
+.productos { padding-block: var(--aire); }
+
+// Los tres pasos suben por la misma curva de la portada
+.cadena {
+  padding-block: var(--aire-amplio); overflow: clip; background: var(--azul-noche); color: var(--blanco);
+
+  h2, h3 { color: var(--blanco); }
+  h3 { margin-top: 1.25rem; font-size: 1.5rem; }
+  p { max-width: 40ch; margin-top: .4rem; color: #d5e4f1; }
+
+  &__recorrido { position: relative; margin-top: -1rem; }
+  &__ruta {
+    position: absolute; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%);
+    svg { display: block; width: 100%; height: 100%; }
+    path { fill: none; stroke: #e8545c; stroke-width: 5; }
+  }
+  ol { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+  li:nth-child(1) { margin-top: 11rem; }
+  li:nth-child(2) { margin-top: 5.5rem; }
+  &__marco { overflow: clip; background: var(--azul); }
+  &__marco img { width: 100%; height: clamp(14rem, 23vw, 22rem); object-fit: cover; }
+
+  @include hasta($tablet) {
+    &__recorrido { margin-top: 2.5rem; }
+    &__ruta { display: none; }
+    ol { grid-template-columns: 1fr; gap: 2.5rem; }
+    li:nth-child(n) { margin-top: 0; }
+    &__marco img { height: 60vw; }
+  }
+}
+
+.provincia {
+  background: var(--hielo);
+
+  &__fila { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+  &__foto { align-self: end; overflow: clip; padding-top: 1.5rem; img { width: auto; height: 13rem; } }
+  &__texto { padding-block: 2.5rem; h2 { max-width: none; font-size: clamp(1.5rem, 2.5vw, 2.25rem); } p { margin-top: .6rem; font-size: 1.15rem; } }
+
+  @include hasta($tablet) {
+    &__fila { grid-template-columns: auto 1fr; column-gap: 1.25rem; row-gap: 0; }
+    &__foto { order: 2; justify-self: end; img { height: 10rem; } }
+    &__texto { grid-column: 1 / -1; padding-block: 2.25rem 0; }
+  }
+}
+
+.nosotros {
+  padding-block: var(--aire);
+
+  &__fila { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
+  &__foto { overflow: clip; width: 100%; aspect-ratio: 4 / 4.2; max-height: 40rem; }
+  img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; }
+  p { max-width: 52ch; margin-top: 1.4rem; font-size: 1.15rem; }
+
+  @include hasta($tablet) {
+    &__fila { grid-template-columns: 1fr; }
+  }
+}
+
+.contacto { padding-block: var(--aire); background: var(--hielo); }
+
+.asesores {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem clamp(1rem, 2.5vw, 2.5rem); margin-top: 2.5rem;
+
+  &__retrato {
+    overflow: clip; border-bottom: 3px solid var(--azul);
+    img { width: 100%; height: 17rem; object-fit: contain; object-position: 0 100%; }
+  }
+  h3 { margin-top: 1.1rem; }
+  p { margin-block: .25rem 1rem; }
+
+  @include hasta($laptop) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include hasta($celular) {
+    &__retrato img { height: 12rem; }
+    // El nombre baja a una segunda línea para que el botón quepa junto al icono
+    .boton { justify-content: flex-start; width: 100%; padding-inline: .85rem; line-height: 1.25; span span { display: block; } }
+  }
+}
+
+.marcas {
+  --separacion: clamp(3rem, 7vw, 8rem);
+  --borde: clamp(1.5rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 5rem);
+
+  h2 { font-size: 1.3rem; }
+
+  // Misma columna que el resto de la página; los logos aparecen y desaparecen suavemente en los extremos
+  &__ventana { margin-top: 1.5rem; overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 var(--borde), #000 calc(100% - var(--borde)), transparent); }
+  &__cinta { display: flex; width: max-content; }
+  ul { display: flex; flex: none; align-items: center; gap: var(--separacion); padding-right: var(--separacion); }
+  li { flex: none; }
+  img { width: auto; height: 4.75rem; max-width: 12rem; object-fit: contain; }
+
+  @include hasta($celular) { img { height: 3.5rem; } }
+
+  // Sin movimiento: una sola fila de marcas, quieta
+  @media (prefers-reduced-motion: reduce) {
+    ul[aria-hidden] { display: none; }
+    &__ventana { mask-image: none; }
+    &__cinta { width: auto; }
+    ul { flex: 1; flex-wrap: wrap; gap: 1.5rem 2rem; padding: 0; }
+  }
+}
+
+.pie {
+  --aire-pie: clamp(3rem, 5vw, 4.5rem);
+  overflow: clip; background: var(--hielo);
+
+  &__fila { display: grid; padding-block: var(--aire-pie); grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+  // El logo arriba y los grupos repartidos hasta la altura del mapa
+  &__datos {
+    display: grid; grid-template-columns: auto auto; align-content: space-between; justify-content: start; gap: 2rem clamp(2rem, 4vw, 4rem); font-style: normal;
+    > img, > div:last-child { grid-column: 1 / -1; }
+    h2 { margin-bottom: .5rem; font-size: 1.15rem; }
+    a { display: table; padding-block: .25rem; text-underline-offset: .25em; &:hover { color: var(--rojo); } }
+    p { padding-block: .1rem; }
+    a:has(.icono):not(.boton) { display: flex; align-items: center; gap: .65rem; width: fit-content; padding-block: .3rem; }
+    .icono { flex: none; width: 1.4rem; height: 1.4rem; color: var(--azul); }
+    a:hover .icono, .boton .icono { color: inherit; }
+    .pie__llegar {
+      display: inline-flex; gap: .6rem; margin-top: 1rem; padding: .6rem 1.4rem .6rem 1.1rem; background: var(--azul); color: var(--blanco);
+      .icono { transition: transform .25s var(--suave); }
+      &:hover { background: var(--azul-noche); color: var(--blanco); .icono { transform: translateY(-.15rem); } }
+    }
+  }
+  // Llega hasta el borde derecho de la pantalla y ocupa todo el alto del pie
+  &__mapa {
+    --hasta-el-borde: calc(max(0px, (100vw - 96rem) / 2) + var(--margen));
+    width: calc(100% + var(--hasta-el-borde)); height: calc(100% + var(--aire-pie) * 2); min-height: 32rem; margin-block: calc(var(--aire-pie) * -1);
+    border: 0; background: var(--linea);
+  }
+
+  &__derechos { border-top: 1px solid #c3d6e5; font-size: .95rem; p { padding-block: 1.25rem; } }
+
+  // Espacio para la barra fija de pedido
+  @include hasta($tablet) {
+    padding-bottom: 5.5rem;
+    &__fila { grid-template-columns: 1fr; }
+    &__mapa { width: 100%; height: 20rem; min-height: 0; margin-block: 0; }
+  }
+  @include hasta($celular) { &__datos { grid-template-columns: 1fr; gap: 1.5rem; } }
+}

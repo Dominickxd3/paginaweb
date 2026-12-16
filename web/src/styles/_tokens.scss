@@ -1,0 +1,27 @@
+$celular: 620px;
+$tablet: 900px;
+$laptop: 1000px;
+
+@mixin hasta($ancho) {
+  @media (max-width: $ancho) { @content; }
+}
+
+:root {
+  --azul: #00458b;
+  --azul-noche: #002f60;
+  --rojo: #d42b34;
+  --rojo-oscuro: color-mix(in srgb, var(--rojo), #000 17%);
+  --rojo-presionado: color-mix(in srgb, var(--rojo), #000 32%);
+  --hielo: #e3eff7;
+  --linea: #d3e1ec;
+  --subrayado: #6689ab;
+  --tinta: #10263d;
+  --blanco: #fff;
+
+  --margen: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left));
+  --aire: clamp(4rem, 6.5vw, 6.5rem);
+  --aire-amplio: clamp(4.5rem, 9vw, 9rem);
+  --barra: 4.75rem;
+  --suave: cubic-bezier(.22, .8, .25, 1);
+  color-scheme: light;
+}
